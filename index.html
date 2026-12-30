@@ -1569,7 +1569,7 @@
             <i data-lucide="book-open-check" class="w-4 h-4"></i>
           </span>
           <div>
-            <h3 class="text-lg font-bold text-stone-900">BioAtlas 操作說明與快捷鍵</h3>
+            <h3 class="text-lg font-bold text-stone-900">BioAtlas 操作說明<span class="hidden md:inline">與快捷鍵</span></h3>
             <p class="text-xs text-stone-500">快速上手圖鑑瀏覽、線上擷取、實拍日記與鍵盤操作</p>
           </div>
         </div>
@@ -1579,7 +1579,7 @@
       </div>
       <div class="shrink-0 px-6 pt-3 pb-2 border-b border-stone-100 flex items-center gap-2">
         <button id="helpTabGuide" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold tab-active text-white transition">完整操作說明</button>
-        <button id="helpTabKeys" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">快捷鍵一覽</button>
+        <button id="helpTabKeys" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition"><span class="md:hidden">手勢與操作</span><span class="hidden md:inline">快捷鍵一覽</span></button>
       </div>
       <div class="flex-1 min-h-0 overflow-y-auto px-6 py-4">
         <div id="helpGuidePanel" class="space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
@@ -1625,6 +1625,10 @@
           </div>
         </div>
         <div id="helpKeysPanel" class="hidden space-y-2.5 text-xs">
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 px-3.5 py-2.5 text-emerald-950">
+            <span class="font-bold">手機觸控手勢：</span>在條目詳情視窗或大圖燈箱中，左右滑動即可切換上一筆／下一筆；拍照識圖可單指拖曳、雙指縮放（最高 10×）；複製圖片後到目標頁面<strong>長按「貼上」</strong>即可。
+          </div>
+          <div class="text-xs font-semibold text-stone-500 pt-1">電腦／外接鍵盤快捷鍵：</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200/80">
               <span class="text-stone-700 font-medium">開啟／關閉操作說明</span>
@@ -1650,9 +1654,6 @@
               <span class="text-stone-700 font-medium">分類樹展開子層／收合退回</span>
               <span class="flex items-center gap-1"><kbd class="px-2 py-0.5 rounded-md bg-white border border-stone-300 font-mono text-xs font-bold text-stone-800">→</kbd><kbd class="px-2 py-0.5 rounded-md bg-white border border-stone-300 font-mono text-xs font-bold text-stone-800">←</kbd></span>
             </div>
-          </div>
-          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 px-3.5 py-2.5 text-emerald-950">
-            <span class="font-bold">手機觸控提示：</span>在條目詳情視窗或大圖燈箱中，左右滑動畫面即可直接切換上一筆／下一筆；點擊大圖燈箱內圖片可快速切換放大檢視細節。
           </div>
         </div>
       </div>
@@ -1797,7 +1798,7 @@
             <i data-lucide="camera" class="w-6 h-6"></i>
           </div>
           <div class="space-y-1">
-            <div class="text-sm font-semibold text-stone-800">拍攝照片或從相簿選取（支援拖曳）</div>
+            <div class="text-sm font-semibold text-stone-800">拍攝照片或從相簿選取<span class="hidden sm:inline">（支援拖曳）</span></div>
             <div class="text-xs text-stone-400">支援 JPG、PNG、WebP；上傳後可拖曳與放大鎖定主體</div>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -1825,7 +1826,7 @@
               <div class="absolute bottom-2.5 left-2.5 w-5 h-5 border-b-2 border-l-2 border-amber-300 rounded-bl-sm"></div>
               <div class="absolute bottom-2.5 right-2.5 w-5 h-5 border-b-2 border-r-2 border-amber-300 rounded-br-sm"></div>
             </div>
-            <div class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs px-2 py-0.5 rounded-full bg-black/55 text-white whitespace-nowrap">拖曳移動・滾輪或滑桿縮放</div>
+            <div class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-xs px-2 py-0.5 rounded-full bg-black/55 text-white whitespace-nowrap"><span class="sm:hidden">拖曳移動・雙指或滑桿縮放</span><span class="hidden sm:inline">拖曳移動・滾輪或滑桿縮放</span></div>
           </div>
         </div>
 
@@ -6067,7 +6068,8 @@ LIMIT 24`;
         if (!blob) throw new Error('no blob');
         if (navigator.clipboard && window.ClipboardItem) {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-          toast('已複製框選圖片！請在 Google 智慧鏡頭按 Ctrl+V 貼上');
+          const __isMobileTouch = window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        toast(__isMobileTouch ? '已複製框選圖片！請切換到目標頁面長按「貼上」' : '已複製框選圖片！請在目標頁面按 Ctrl+V 貼上');
           return;
         }
         throw new Error('clipboard unsupported');
