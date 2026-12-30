@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://zh.wikipedia.org https://en.wikipedia.org https://commons.wikimedia.org https://query.wikidata.org https://api.gbif.org https://tile.gbif.org https://api.inaturalist.org https://api.checklistbank.org https://generativelanguage.googleapis.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self';" />
   <meta name="application-name" content="BioAtlas 生物百科" />
   <meta name="apple-mobile-web-app-title" content="BioAtlas" />
   <meta name="theme-color" content="#173a32" />
@@ -2315,7 +2316,7 @@
     if (state.notes.length > 0) state.activeNoteId = state.notes[0].id;
 
     function esc(s) {
-      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function toast(msg, actionLabel, onAction) {
