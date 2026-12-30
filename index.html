@@ -9217,7 +9217,7 @@ LIMIT 24`;
         const totalEl = document.getElementById('chartDiaryTotal');
         if (!host) return;
         const list = Array.isArray(diaryList) ? diaryList : [];
-        if (totalEl) totalEl.textContent = `${list.length} 篇`;
+        if (totalEl) totalEl.textContent = `${list.length} 筆`;
         const now = new Date();
         const months = [];
         for (let i = 5; i >= 0; i--) {
@@ -9227,9 +9227,19 @@ LIMIT 24`;
         }
         const byKey = Object.fromEntries(months.map(m => [m.key, m]));
         list.forEach(item => {
-          const raw = String(item.date || item.createdAt || '');
-          const m = raw.match(/(\d{4})-(\d{2})/);
-          if (m && byKey[`${m[1]}-${m[2]}`]) byKey[`${m[1]}-${m[2]}`].count++;
+          const raw = item && (item.date || item.createdAt);
+          if (!raw) return;
+          let key = '';
+          const m = String(raw).match(/(\d{4})[\/\-](\d{1,2})/);
+          if (m) {
+            key = `${m[1]}-${String(parseInt(m[2], 10)).padStart(2, '0')}`;
+          } else if (typeof raw === 'number' || /^\d{10,}$/.test(String(raw))) {
+            const dt = new Date(Number(raw));
+            if (!Number.isNaN(dt.getTime())) {
+              key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+            }
+          }
+          if (key && byKey[key]) byKey[key].count++;
         });
         const max = Math.max(1, ...months.map(m => m.count));
         const W = 240, H = 96, padX = 18, padTop = 16, padBot = 22;
@@ -9252,7 +9262,15 @@ LIMIT 24`;
       render(appState) {
         this.renderDomainDonut(appState && appState.entries);
         this.renderIucnBars(appState && appState.entries);
-        this.renderDiaryTrend(appState && (appState.diary || appState.observations));
+        const __allObs = [];
+        if (appState && Array.isArray(appState.entries)) {
+          appState.entries.forEach(en => {
+            if (Array.isArray(en.observations)) {
+              en.observations.forEach(o => __allObs.push(o));
+            }
+          });
+        }
+        this.renderDiaryTrend(__allObs);
       }
     };
 
